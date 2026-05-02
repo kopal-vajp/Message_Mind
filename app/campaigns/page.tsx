@@ -1,33 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Papa from "papaparse";
 import { Filter, PlayCircle, BarChart3, MessageSquare, MousePointerClick, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { processDataset, ProcessedUser } from "@/lib/data-processor";
+import { ProcessedUser } from "@/lib/data-processor";
+import { useData } from "@/lib/DataContext";
 
 export default function CampaignAnalysis() {
-  const [data, setData] = useState<ProcessedUser[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
+  const { data, isLoading } = useData();
+  
   // Form state
   const [channel, setChannel] = useState("All");
   const [segment, setSegment] = useState("All");
-
-  useEffect(() => {
-    fetch("/demo-data.csv")
-      .then((res) => res.text())
-      .then((csv) => {
-        Papa.parse(csv, {
-          header: true,
-          skipEmptyLines: true,
-          complete: (results) => {
-            setData(processDataset(results.data));
-            setIsLoading(false);
-          },
-        });
-      });
-  }, []);
 
   // Filter Data based on selections
   const filteredData = data.filter(u => {
@@ -49,25 +33,25 @@ export default function CampaignAnalysis() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white tracking-tight">Campaign Analysis</h1>
-        <p className="text-sm text-slate-400 mt-1">Simulate and evaluate campaign strategies across segments.</p>
+        <h1 className="text-2xl font-extrabold text-[#1E3A8A] tracking-tight">Campaign Analysis</h1>
+        <p className="text-sm text-gray-500 mt-1">Simulate and evaluate campaign strategies across segments.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Configuration Panel */}
-        <div className="glass-panel p-6 col-span-1 lg:col-span-1 space-y-6">
-          <div className="flex items-center gap-2 border-b border-slate-700/50 pb-4">
-            <Filter className="w-5 h-5 text-indigo-400" />
-            <h2 className="text-lg font-semibold text-white">Parameters</h2>
+        <div className="glass-panel p-6 col-span-1 lg:col-span-1 space-y-6 bg-white border border-gray-100 shadow-sm">
+          <div className="flex items-center gap-2 border-b border-gray-100 pb-4">
+            <Filter className="w-5 h-5 text-[#3B82F6]" />
+            <h2 className="text-lg font-bold text-[#1E3A8A]">Parameters</h2>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-5">
             <div>
-              <label className="block text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider">Channel</label>
+              <label className="block text-[10px] font-bold text-gray-400 mb-2 uppercase tracking-widest">Channel</label>
               <select 
                 value={channel} 
                 onChange={(e) => setChannel(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 font-bold focus:outline-none focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 transition-all"
               >
                 <option value="All">All Channels</option>
                 <option value="Email">Email</option>
@@ -78,11 +62,11 @@ export default function CampaignAnalysis() {
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider">Target Segment</label>
+              <label className="block text-[10px] font-bold text-gray-400 mb-2 uppercase tracking-widest">Target Segment</label>
               <select 
                 value={segment} 
                 onChange={(e) => setSegment(e.target.value)}
-                className="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 font-bold focus:outline-none focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 transition-all"
               >
                 <option value="All">All Segments</option>
                 <option value="High Value">High Value</option>
@@ -92,8 +76,8 @@ export default function CampaignAnalysis() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-700/50">
-            <button className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-medium py-2 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors">
+          <div className="pt-4">
+            <button className="w-full bg-[#3B82F6] hover:bg-[#2563EB] text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-md shadow-blue-500/10 active:scale-95">
               <PlayCircle className="w-4 h-4" />
               Run Simulation
             </button>
@@ -103,74 +87,76 @@ export default function CampaignAnalysis() {
         {/* Results Panel */}
         <div className="col-span-1 lg:col-span-3 space-y-6">
           {/* Main Funnel Metrics */}
-          <div className="glass-panel p-6">
-            <div className="flex items-center gap-2 mb-6">
-              <BarChart3 className="w-5 h-5 text-emerald-400" />
-              <h3 className="text-lg font-semibold text-white">Expected Performance</h3>
-              <span className="ml-auto text-xs font-medium text-slate-500 bg-slate-800 px-2 py-1 rounded-md border border-slate-700">
+          <div className="glass-panel p-6 bg-white border border-gray-100 shadow-sm">
+            <div className="flex items-center gap-2 mb-8">
+              <BarChart3 className="w-5 h-5 text-emerald-500" />
+              <h3 className="text-lg font-bold text-[#1E3A8A]">Expected Performance</h3>
+              <span className="ml-auto text-[10px] font-bold text-gray-400 bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-200 uppercase tracking-widest">
                 Sample Size: {filteredData.length} Users
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-slate-800/50 rounded-xl p-5 border border-slate-700">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-gray-50 rounded-2xl p-5 border border-gray-100 shadow-sm transition-all hover:border-blue-200">
                 <div className="flex justify-between items-start mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center">
-                    <MessageSquare className="w-5 h-5 text-blue-400" />
+                  <div className="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center border border-blue-100">
+                    <MessageSquare className="w-5 h-5 text-blue-500" />
                   </div>
-                  <span className="text-2xl font-bold text-white">{openRate.toFixed(1)}%</span>
+                  <span className="text-2xl font-black text-[#1E3A8A]">{openRate.toFixed(1)}%</span>
                 </div>
-                <div className="text-sm font-medium text-slate-300">Open Rate</div>
-                <div className="text-xs text-slate-500 mt-1">{messagesOpened} / {messagesSent} sent</div>
-                <div className="w-full h-1.5 bg-slate-900 rounded-full mt-3 overflow-hidden">
-                  <div className="h-full bg-blue-500 rounded-full" style={{ width: `${Math.min(openRate, 100)}%` }}></div>
+                <div className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Open Rate</div>
+                <div className="text-[10px] font-bold text-gray-400">{messagesOpened} / {messagesSent} sent</div>
+                <div className="w-full h-2 bg-gray-200 rounded-full mt-4 overflow-hidden border border-gray-100">
+                  <div className="h-full bg-blue-500 transition-all duration-1000" style={{ width: `${Math.min(openRate, 100)}%` }}></div>
                 </div>
               </div>
 
-              <div className="bg-slate-800/50 rounded-xl p-5 border border-slate-700">
+              <div className="bg-gray-50 rounded-2xl p-5 border border-gray-100 shadow-sm transition-all hover:border-indigo-200">
                 <div className="flex justify-between items-start mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center">
-                    <MousePointerClick className="w-5 h-5 text-purple-400" />
+                  <div className="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center border border-indigo-100">
+                    <MousePointerClick className="w-5 h-5 text-indigo-500" />
                   </div>
-                  <span className="text-2xl font-bold text-white">{clickRate.toFixed(1)}%</span>
+                  <span className="text-2xl font-black text-[#1E3A8A]">{clickRate.toFixed(1)}%</span>
                 </div>
-                <div className="text-sm font-medium text-slate-300">Click Rate</div>
-                <div className="text-xs text-slate-500 mt-1">{clicks} / {messagesOpened} opened</div>
-                <div className="w-full h-1.5 bg-slate-900 rounded-full mt-3 overflow-hidden">
-                  <div className="h-full bg-purple-500 rounded-full" style={{ width: `${Math.min(clickRate, 100)}%` }}></div>
+                <div className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Click Rate</div>
+                <div className="text-[10px] font-bold text-gray-400">{clicks} / {messagesOpened} opened</div>
+                <div className="w-full h-2 bg-gray-200 rounded-full mt-4 overflow-hidden border border-gray-100">
+                  <div className="h-full bg-indigo-500 transition-all duration-1000" style={{ width: `${Math.min(clickRate, 100)}%` }}></div>
                 </div>
               </div>
 
-              <div className="bg-slate-800/50 rounded-xl p-5 border border-slate-700">
+              <div className="bg-gray-50 rounded-2xl p-5 border border-gray-100 shadow-sm transition-all hover:border-emerald-200">
                 <div className="flex justify-between items-start mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
-                    <ShoppingBag className="w-5 h-5 text-emerald-400" />
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center border border-emerald-100">
+                    <ShoppingBag className="w-5 h-5 text-emerald-500" />
                   </div>
-                  <span className="text-2xl font-bold text-white">{conversionRate.toFixed(1)}%</span>
+                  <span className="text-2xl font-black text-[#1E3A8A]">{conversionRate.toFixed(1)}%</span>
                 </div>
-                <div className="text-sm font-medium text-slate-300">Conversion Rate</div>
-                <div className="text-xs text-slate-500 mt-1">{purchases} / {clicks} clicks</div>
-                <div className="w-full h-1.5 bg-slate-900 rounded-full mt-3 overflow-hidden">
-                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${Math.min(conversionRate, 100)}%` }}></div>
+                <div className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Conversion Rate</div>
+                <div className="text-[10px] font-bold text-gray-400">{purchases} / {clicks} clicks</div>
+                <div className="w-full h-2 bg-gray-200 rounded-full mt-4 overflow-hidden border border-gray-100">
+                  <div className="h-full bg-emerald-500 transition-all duration-1000" style={{ width: `${Math.min(conversionRate, 100)}%` }}></div>
                 </div>
               </div>
             </div>
           </div>
           
-          <div className="glass-panel p-6">
-            <h3 className="text-sm font-semibold text-slate-300 mb-4 uppercase tracking-wider">Analysis Summary</h3>
-            <div className="text-slate-400 text-sm leading-relaxed space-y-4">
-              <p>
-                Targeting the <span className="font-semibold text-indigo-400">{segment}</span> segment via <span className="font-semibold text-indigo-400">{channel}</span> yields a projected conversion rate of <span className="font-semibold text-white">{conversionRate.toFixed(1)}%</span>.
+          <div className="glass-panel p-6 bg-white border border-gray-100 shadow-sm">
+            <h3 className="text-[10px] font-bold text-gray-400 mb-6 uppercase tracking-widest">Analysis Summary</h3>
+            <div className="text-gray-600 text-sm leading-relaxed space-y-4">
+              <p className="font-medium italic">
+                Targeting the <span className="font-black text-[#3B82F6]">{segment}</span> segment via <span className="font-black text-[#3B82F6]">{channel}</span> yields a projected conversion rate of <span className="font-black text-[#1E3A8A]">{conversionRate.toFixed(1)}%</span>.
               </p>
               {openRate < 20 && (
-                <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400">
-                  <strong>Warning:</strong> Open rates are exceptionally low. Consider revising subject lines or sending times before deployment.
+                <div className="p-4 bg-rose-50 border border-rose-100 rounded-xl text-rose-700 text-xs font-bold flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                  <span>CRITICAL: Open rates are exceptionally low. Consider revising subject lines or optimizing delivery times.</span>
                 </div>
               )}
-              {conversionRate > 10 && (
-                <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-lg text-emerald-400">
-                  <strong>Positive Signal:</strong> Conversion rate is above industry average. This combination is highly recommended for scaling.
+              {conversionRate > 5 && (
+                <div className="p-4 bg-emerald-50 border border-emerald-100 rounded-xl text-emerald-700 text-xs font-bold flex items-center gap-2 shadow-sm">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                  <span>STRATEGIC OPPORTUNITY: Conversion rate is above benchmark. This strategy is recommended for immediate scaling.</span>
                 </div>
               )}
             </div>

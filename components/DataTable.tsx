@@ -88,14 +88,14 @@ export function DataTable({
           </div>
         ) : (
           <table className="w-full text-sm text-left">
-            <thead className="text-xs text-slate-600 uppercase bg-blue-50 sticky top-0 z-10 border-b border-blue-100 font-semibold">
+            <thead className="text-xs text-[#1E3A8A] uppercase bg-gray-50 sticky top-0 z-10 border-b border-gray-200 font-semibold">
               <tr>
                 {columns.map((col) => (
                   <th
                     key={col.key}
                     className={cn(
-                      "px-6 py-4 font-semibold whitespace-nowrap",
-                      col.sortable !== false && "cursor-pointer hover:bg-blue-100 transition-colors"
+                      "px-6 py-4 font-bold whitespace-nowrap",
+                      col.sortable !== false && "cursor-pointer hover:bg-gray-100 transition-colors"
                     )}
                     onClick={() => col.sortable !== false && handleSort(col.key)}
                   >
@@ -116,18 +116,18 @@ export function DataTable({
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-blue-100">
+            <tbody className="divide-y divide-gray-100 bg-white">
               {paginatedData.map((row, idx) => (
                 <tr
                   key={idx}
                   className={cn(
-                    "hover:bg-blue-50 transition-colors",
+                    "hover:bg-gray-50 transition-colors",
                     onRowClick && "cursor-pointer"
                   )}
                   onClick={() => onRowClick?.(row)}
                 >
                   {columns.map((col) => (
-                    <td key={col.key} className="px-6 py-4 whitespace-nowrap text-slate-700">
+                    <td key={col.key} className="px-6 py-4 whitespace-nowrap text-gray-700">
                       {col.render
                         ? col.render(row[col.key])
                         : row[col.key] === null || row[col.key] === undefined
@@ -144,7 +144,7 @@ export function DataTable({
 
       {/* Pagination */}
       {paginatedData.length > 0 && (
-        <div className="px-6 py-4 border-t border-blue-100 bg-blue-50 flex items-center justify-between text-xs text-slate-600">
+        <div className="px-6 py-4 border-t border-gray-100 bg-white flex items-center justify-between text-xs text-gray-500">
           <div>
             Showing {startIdx + 1}-{Math.min(startIdx + pageSize, sortedData.length)} of{" "}
             {sortedData.length} records
@@ -153,7 +153,7 @@ export function DataTable({
             <button
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="p-2 rounded-lg hover:bg-blue-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="p-2 rounded-lg hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -167,8 +167,8 @@ export function DataTable({
                     className={cn(
                       "w-8 h-8 rounded-lg text-xs font-medium transition-colors",
                       currentPage === pageNum
-                        ? "bg-blue-600 text-white"
-                        : "hover:bg-blue-100 text-slate-600"
+                        ? "bg-blue-600 text-white shadow-sm"
+                        : "hover:bg-gray-100 text-gray-600"
                     )}
                   >
                     {pageNum}
@@ -179,7 +179,7 @@ export function DataTable({
             <button
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="p-2 rounded-lg hover:bg-blue-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="p-2 rounded-lg hover:bg-gray-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

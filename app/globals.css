@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 217 32% 17%;
+    --background: 210 40% 98%; /* #F8FAFC */
+    --foreground: 222 47% 11%; /* #0F172A */
     --card: 0 0% 100%;
-    --card-foreground: 217 32% 17%;
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 217 32% 17%;
-    --primary: 217 32% 17%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 224 64% 33%; /* #1E3A8A */
     --primary-foreground: 0 0% 100%;
-    --secondary: 220 13% 91%;
-    --secondary-foreground: 217 32% 17%;
-    --muted: 220 13% 91%;
-    --muted-foreground: 217 32% 40%;
-    --accent: 217 91% 60%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 217 91% 60%; /* #3B82F6 */
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 63% 31%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 220 13% 91%;
-    --input: 0 0% 100%;
-    --ring: 217 91% 60%;
-    --radius: 0.5rem;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 224 64% 33%;
+    --radius: 0.75rem;
   }
 }
 
@@ -32,8 +32,8 @@
     border-color: hsl(var(--border));
   }
   body {
-    @apply bg-background text-foreground antialiased;
-    background-image: radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.08), rgba(0, 0, 0, 0) 50%);
+    @apply bg-[#F8FAFC] text-slate-700 antialiased;
+    background-image: none;
   }
 
   /* Smooth scrolling */
@@ -42,18 +42,14 @@
   }
 }
 
-/* Glassmorphism utilities */
-.glass {
-  @apply bg-white backdrop-blur-md border border-blue-100 shadow-lg;
-}
-
+/* Redefine Glass Panel to Card style */
 .glass-panel {
-  @apply bg-white border border-blue-100 rounded-xl shadow-sm;
+  @apply bg-white border border-slate-200 rounded-xl shadow-md;
 }
 
 /* Enhanced glass panel with softer appearance */
 .glass-panel-soft {
-  @apply bg-white border border-blue-50 rounded-2xl shadow-md;
+  @apply bg-white border border-slate-100 rounded-2xl shadow-lg;
 }
 
 /* Custom scrollbar for webkit browsers */

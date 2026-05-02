@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Papa from "papaparse";
 import { BrainCircuit, AlertTriangle, TrendingUp, ShieldCheck, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { processDataset, ProcessedUser } from "@/lib/data-processor";
+import { ProcessedUser } from "@/lib/data-processor";
+import { useData } from "@/lib/DataContext";
 
 type Decision = {
   id: string;
@@ -18,26 +18,14 @@ type Decision = {
 };
 
 export default function DecisionPanel() {
-  const [data, setData] = useState<ProcessedUser[]>([]);
+  const { data, isLoading } = useData();
   const [decisions, setDecisions] = useState<Decision[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/demo-data.csv")
-      .then((res) => res.text())
-      .then((csv) => {
-        Papa.parse(csv, {
-          header: true,
-          skipEmptyLines: true,
-          complete: (results) => {
-            const processed = processDataset(results.data);
-            setData(processed);
-            generateDecisions(processed);
-            setIsLoading(false);
-          },
-        });
-      });
-  }, []);
+    if (data.length > 0) {
+      generateDecisions(data);
+    }
+  }, [data]);
 
   const generateDecisions = (users: ProcessedUser[]) => {
     const newDecisions: Decision[] = [];
@@ -91,73 +79,81 @@ export default function DecisionPanel() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white tracking-tight">AI Decision Panel</h1>
-        <p className="text-sm text-slate-400 mt-1">Algorithmic recommendations generated from active dataset parameters.</p>
+        <h1 className="text-2xl font-extrabold text-[#1E3A8A] tracking-tight">AI Decision Panel</h1>
+        <p className="text-sm text-gray-500 mt-1">Algorithmic recommendations generated from active dataset parameters.</p>
       </div>
 
       <div className="grid grid-cols-1 gap-6">
         {isLoading ? (
           <div className="flex items-center justify-center h-64">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-500"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#3B82F6]"></div>
+          </div>
+        ) : decisions.length === 0 ? (
+          <div className="glass-panel p-12 text-center bg-white border border-gray-100 shadow-sm flex flex-col items-center">
+            <div className="w-16 h-16 bg-gray-50 rounded-2xl flex items-center justify-center mb-4 text-gray-300">
+              <BrainCircuit className="w-8 h-8" />
+            </div>
+            <h3 className="text-lg font-bold text-[#1E3A8A]">No Decisions Available</h3>
+            <p className="text-sm text-gray-400 max-w-xs mt-2">Upload a dataset or update parameters to generate strategic recommendations.</p>
           </div>
         ) : (
           decisions.map((d) => (
-            <div key={d.id} className="glass-panel p-6 border-l-4 border-l-indigo-500 relative overflow-hidden group">
-              <div className="absolute top-0 right-0 p-6 opacity-5 group-hover:opacity-10 transition-opacity">
-                <BrainCircuit className="w-32 h-32 text-indigo-500" />
+            <div key={d.id} className="glass-panel p-8 border-l-4 border-l-[#3B82F6] relative overflow-hidden group bg-white shadow-sm hover:border-gray-200 transition-all">
+              <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
+                <BrainCircuit className="w-48 h-48 text-[#1E3A8A]" />
               </div>
               
               <div className="relative z-10">
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                <div className="flex items-start justify-between mb-8">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3.5 rounded-2xl bg-gray-50 border border-gray-100 shadow-sm">
                       {d.icon}
                     </div>
                     <div>
-                      <div className="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-1">{d.target}</div>
-                      <h2 className="text-xl font-bold text-white">{d.decision}</h2>
+                      <div className="text-[10px] font-bold uppercase tracking-widest text-[#3B82F6] mb-1.5">{d.target}</div>
+                      <h2 className="text-xl font-extrabold text-[#1E3A8A]">{d.decision}</h2>
                     </div>
                   </div>
                   
                   <div className="text-right">
-                    <div className="text-sm text-slate-400">Confidence</div>
-                    <div className="text-2xl font-bold text-emerald-400 flex items-center justify-end gap-1">
+                    <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">AI Confidence</div>
+                    <div className="text-3xl font-black text-emerald-500 flex items-center justify-end gap-1.5">
                       {d.confidence}%
                     </div>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-                  <div className="bg-slate-900/50 p-4 rounded-xl border border-slate-800">
-                    <div className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">Algorithmic Reasoning</div>
-                    <p className="text-sm text-slate-300 leading-relaxed">{d.reason}</p>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                  <div className="bg-gray-50 p-5 rounded-2xl border border-gray-100 shadow-sm hover:bg-white transition-all">
+                    <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Algorithmic Reasoning</div>
+                    <p className="text-sm text-gray-600 leading-relaxed font-medium italic">"{d.reason}"</p>
                   </div>
                   
-                  <div className="bg-slate-900/50 p-4 rounded-xl border border-slate-800">
-                    <div className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">Expected Impact</div>
-                    <p className="text-sm text-slate-300 leading-relaxed">{d.impact}</p>
+                  <div className="bg-gray-50 p-5 rounded-2xl border border-gray-100 shadow-sm hover:bg-white transition-all">
+                    <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Expected Impact</div>
+                    <p className="text-sm text-gray-600 leading-relaxed font-bold">{d.impact}</p>
                   </div>
 
-                  <div className="bg-slate-900/50 p-4 rounded-xl border border-slate-800 flex flex-col justify-center items-center text-center">
-                    <div className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-2">Risk Level</div>
+                  <div className="bg-gray-50 p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-center items-center text-center">
+                    <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">Execution Risk</div>
                     <span className={cn(
-                      "px-4 py-1.5 rounded-full text-sm font-bold border",
-                      d.risk === "Low" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" :
-                      d.risk === "Medium" ? "bg-amber-500/10 text-amber-400 border-amber-500/20" :
-                      "bg-red-500/10 text-red-400 border-red-500/20"
+                      "px-4 py-2 rounded-xl text-xs font-bold border shadow-sm",
+                      d.risk === "Low" ? "bg-emerald-50 text-emerald-700 border-emerald-100" :
+                      d.risk === "Medium" ? "bg-amber-50 text-amber-700 border-amber-100" :
+                      "bg-rose-50 text-rose-700 border-rose-100"
                     )}>
-                      {d.risk} Risk Execution
+                      {d.risk} Risk Protocol
                     </span>
                   </div>
                 </div>
                 
-                <div className="mt-6 flex items-center gap-3">
-                  <button className="bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium py-2 px-6 rounded-lg flex items-center gap-2 transition-colors">
-                    <Zap className="w-4 h-4" />
-                    Approve & Execute
+                <div className="mt-8 flex items-center gap-3 pt-6 border-t border-gray-50">
+                  <button className="bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-bold py-3 px-8 rounded-xl flex items-center gap-2 transition-all shadow-md shadow-blue-500/10 active:scale-95">
+                    <Zap className="w-4 h-4 fill-current" />
+                    Approve & Deploy
                   </button>
-                  <button className="bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-sm font-medium py-2 px-6 rounded-lg transition-colors">
-                    Modify Parameters
+                  <button className="bg-white hover:bg-gray-50 text-gray-600 border border-gray-200 text-xs font-bold py-3 px-8 rounded-xl transition-all shadow-sm active:scale-95">
+                    Refine Parameters
                   </button>
                 </div>
               </div>

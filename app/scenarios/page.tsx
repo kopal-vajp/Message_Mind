@@ -49,87 +49,89 @@ export default function ScenarioComparison() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white tracking-tight">Scenario Comparison</h1>
-        <p className="text-sm text-slate-400 mt-1">Evaluate and compare simulated campaign strategies.</p>
+        <h1 className="text-2xl font-extrabold text-[#1E3A8A] tracking-tight">Scenario Comparison</h1>
+        <p className="text-sm text-gray-500 mt-1">Evaluate and compare simulated campaign strategies.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {scenarios.map((scenario) => (
           <div 
             key={scenario.id} 
             className={cn(
-              "glass-panel flex flex-col relative transition-all duration-300",
-              scenario.isBest ? "border-emerald-500 shadow-lg shadow-emerald-500/10 scale-105 z-10" : "border-slate-700/50 hover:border-slate-600"
+              "flex flex-col relative transition-all duration-500 rounded-2xl",
+              scenario.isBest 
+                ? "bg-white border-2 border-[#3B82F6] shadow-[0_20px_50px_rgba(59,130,246,0.15)] scale-105 z-10" 
+                : "bg-white border border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200"
             )}
           >
             {scenario.isBest && (
-              <div className="absolute -top-3 inset-x-0 flex justify-center">
-                <span className="bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-lg shadow-emerald-500/20">
-                  <Zap className="w-3 h-3" /> Recommended
+              <div className="absolute -top-4 inset-x-0 flex justify-center">
+                <span className="bg-[#3B82F6] text-white text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest flex items-center gap-2 shadow-lg shadow-blue-500/30">
+                  <Zap className="w-3.5 h-3.5 fill-current" /> AI Recommended
                 </span>
               </div>
             )}
 
-            <div className="p-6 border-b border-slate-700/50 flex-1">
-              <h3 className="text-lg font-bold text-white mb-2">{scenario.name}</h3>
-              <p className="text-sm text-slate-400 min-h-[40px]">{scenario.description}</p>
+            <div className="p-8 flex-1">
+              <h3 className="text-xl font-extrabold text-[#1E3A8A] mb-3">{scenario.name}</h3>
+              <p className="text-sm font-medium text-gray-400 leading-relaxed min-h-[48px]">{scenario.description}</p>
               
-              <div className="mt-6 space-y-4">
+              <div className="mt-8 space-y-6">
                 <div>
-                  <div className="flex justify-between text-sm mb-1">
-                    <span className="text-slate-300 flex items-center gap-1"><Target className="w-4 h-4 text-blue-400"/> Est. Engagement</span>
-                    <span className="font-bold text-white">{scenario.metrics.engagement}%</span>
+                  <div className="flex justify-between items-end mb-2">
+                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2"><Target className="w-4 h-4 text-blue-500"/> Est. Engagement</span>
+                    <span className="text-sm font-black text-[#1E3A8A]">{scenario.metrics.engagement}%</span>
                   </div>
-                  <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
-                    <div className="h-full bg-blue-500" style={{ width: `${scenario.metrics.engagement}%` }}></div>
+                  <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden border border-gray-50">
+                    <div className="h-full bg-blue-500 transition-all duration-1000" style={{ width: `${scenario.metrics.engagement}%` }}></div>
                   </div>
                 </div>
                 
                 <div>
-                  <div className="flex justify-between text-sm mb-1">
-                    <span className="text-slate-300 flex items-center gap-1"><TrendingUp className="w-4 h-4 text-emerald-400"/> Est. Conversion</span>
-                    <span className="font-bold text-white">{scenario.metrics.conversion}%</span>
+                  <div className="flex justify-between items-end mb-2">
+                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2"><TrendingUp className="w-4 h-4 text-emerald-500"/> Est. Conversion</span>
+                    <span className="text-sm font-black text-[#1E3A8A]">{scenario.metrics.conversion}%</span>
                   </div>
-                  <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
-                    <div className="h-full bg-emerald-500" style={{ width: `${scenario.metrics.conversion * 5}%` }}></div>
+                  <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden border border-gray-50">
+                    <div className="h-full bg-emerald-500 transition-all duration-1000" style={{ width: `${scenario.metrics.conversion * 5}%` }}></div>
                   </div>
                 </div>
 
                 <div>
-                  <div className="flex justify-between text-sm mb-1">
-                    <span className="text-slate-300 flex items-center gap-1"><AlertTriangle className="w-4 h-4 text-red-400"/> Risk Score</span>
-                    <span className="font-bold text-white">{scenario.metrics.riskScore}</span>
+                  <div className="flex justify-between items-end mb-2">
+                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest flex items-center gap-2"><AlertTriangle className="w-4 h-4 text-rose-500"/> Risk Score</span>
+                    <span className="text-sm font-black text-[#1E3A8A]">{scenario.metrics.riskScore}</span>
                   </div>
-                  <div className="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
-                    <div className={cn("h-full", scenario.metrics.riskScore > 50 ? "bg-red-500" : "bg-amber-500")} style={{ width: `${scenario.metrics.riskScore}%` }}></div>
+                  <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden border border-gray-50">
+                    <div className={cn("h-full transition-all duration-1000", scenario.metrics.riskScore > 50 ? "bg-rose-500" : "bg-amber-500")} style={{ width: `${scenario.metrics.riskScore}%` }}></div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="p-6 bg-slate-800/30">
-              <div className="space-y-3 mb-6">
+            <div className="p-8 pt-0 mt-auto">
+              <div className="space-y-4 mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100 shadow-inner">
                 {scenario.pros.map((pro, i) => (
-                  <div key={i} className="flex items-start gap-2 text-sm text-slate-300">
-                    <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <div key={i} className="flex items-start gap-3 text-sm font-bold text-gray-600">
+                    <Check className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
                     <span>{pro}</span>
                   </div>
                 ))}
                 {scenario.cons.map((con, i) => (
-                  <div key={i} className="flex items-start gap-2 text-sm text-slate-400">
-                    <X className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-                    <span>{con}</span>
+                  <div key={i} className="flex items-start gap-3 text-sm font-bold text-gray-400">
+                    <X className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                    <span className="italic">{con}</span>
                   </div>
                 ))}
               </div>
               
               <button className={cn(
-                "w-full py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 transition-colors",
+                "w-full py-3.5 rounded-xl text-xs font-black uppercase tracking-widest flex items-center justify-center gap-3 transition-all active:scale-95",
                 scenario.isBest 
-                  ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20" 
-                  : "bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"
+                  ? "bg-[#3B82F6] hover:bg-[#2563EB] text-white shadow-xl shadow-blue-500/20" 
+                  : "bg-white hover:bg-gray-50 text-[#1E3A8A] border border-gray-200 shadow-sm"
               )}>
-                Select Scenario <ArrowRight className="w-4 h-4" />
+                Deploy Strategy <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>

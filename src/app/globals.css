@@ -3,21 +3,28 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #F8FAFC;
+  --foreground: #1E3A8A;
+  --card: #ffffff;
+  --accent: #3B82F6;
+  --sidebar: #0F172A;
 }
 
 body {
-  color: var(--foreground);
+  color: #334155; /* gray-700 */
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', sans-serif, Arial, Helvetica;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--foreground);
+}
+
+.glass-panel {
+  background: var(--card);
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); /* shadow-md */
+  border-radius: 0.75rem; /* rounded-xl */
 }
 
 @layer utilities {
