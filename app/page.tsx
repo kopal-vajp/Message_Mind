@@ -124,17 +124,12 @@ export default function DataExplorer() {
   };
 
   return (
-    <div className="h-full flex flex-col space-y-6">
+    <div className="h-full flex flex-col space-y-6 animate-in">
       {/* Header Section */}
       <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-extrabold text-[#1E3A8A] tracking-tight">Data Explorer</h1>
-          <p className="text-sm text-gray-500 mt-1">
-            Analyze, filter, and interact with your datasets in real-time.
-          </p>
-        </div>
+        <h1 className="text-3xl font-black text-[#1E3A8A] tracking-tight">Explorer</h1>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <input
             type="file"
             accept=".csv"
@@ -144,28 +139,21 @@ export default function DataExplorer() {
           />
           <button 
             onClick={handleExport}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 bg-white text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-all shadow-sm"
+            className="px-5 py-2 rounded-2xl bg-white text-sm font-bold text-gray-600 hover:bg-gray-50 border border-gray-100 transition-all shadow-sm"
           >
-            <Download className="w-4 h-4" />
             Export
           </button>
           <button 
             onClick={() => fileInputRef.current?.click()}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 bg-white text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-all shadow-sm"
+            className="px-5 py-2 rounded-2xl bg-white text-sm font-bold text-blue-600 hover:bg-blue-50 border border-blue-50 transition-all shadow-sm"
           >
-            <Upload className="w-4 h-4" />
             Import
           </button>
           <button 
             onClick={clearData}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg border border-rose-100 bg-rose-50 text-sm font-bold text-rose-600 hover:bg-rose-100 transition-all active:scale-95"
+            className="px-5 py-2 rounded-2xl bg-rose-50 text-sm font-bold text-rose-500 hover:bg-rose-100 transition-all"
           >
-            <Trash2 className="w-4 h-4" />
             Clear
-          </button>
-          <button className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#3B82F6] text-sm font-bold text-white hover:bg-[#2563EB] transition-all shadow-md shadow-blue-500/20 active:scale-95">
-            <Plus className="w-4 h-4" />
-            Add Data
           </button>
         </div>
       </div>
@@ -215,13 +203,50 @@ export default function DataExplorer() {
         </div>
       </div>
 
-      {/* Table */}
-      <DataTable
-        columns={columns}
-        data={filteredData}
-        isLoading={contextLoading}
-        pageSize={15}
-      />
+      {/* Table / Empty State */}
+      {filteredData.length > 0 ? (
+        <DataTable
+          columns={columns}
+          data={filteredData}
+          isLoading={contextLoading}
+          pageSize={15}
+        />
+      ) : (
+        <div 
+          onClick={() => fileInputRef.current?.click()}
+          className="flex-1 flex flex-col items-center justify-center border-2 border-dashed border-gray-200 rounded-3xl bg-white hover:bg-blue-50/50 hover:border-blue-300 transition-all cursor-pointer group p-12"
+        >
+          <div className="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 text-blue-500 group-hover:scale-110 transition-transform">
+            <Upload className="w-10 h-10" />
+          </div>
+          <h2 className="text-2xl font-black text-[#1E3A8A]">Ready to Analyze?</h2>
+          <p className="text-gray-500 max-w-sm text-center mt-3 font-medium">
+            Upload your CSV dataset to unlock deep customer insights, AI decisions, and campaign simulations.
+          </p>
+          <div className="mt-8 flex gap-3">
+            <button className="bg-[#3B82F6] text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-blue-500/20 group-hover:bg-[#2563EB] transition-all">
+              Choose CSV File
+            </button>
+            <button className="bg-white text-gray-600 border border-gray-200 px-6 py-3 rounded-xl font-bold hover:bg-gray-50 transition-all">
+              View Template
+            </button>
+          </div>
+          <div className="mt-8 flex items-center gap-6 text-gray-400">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest">
+              <Check className="w-4 h-4 text-emerald-500" />
+              Auto-Processing
+            </div>
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest">
+              <Check className="w-4 h-4 text-emerald-500" />
+              AI Segmentation
+            </div>
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest">
+              <Check className="w-4 h-4 text-emerald-500" />
+              Cloud Sync
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

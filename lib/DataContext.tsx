@@ -55,21 +55,8 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         localStorage.setItem('messagemind_data', JSON.stringify(extracted));
         setIsLoading(false);
       } else {
-        // 3. Fallback to demo data
-        fetch("/demo-data.csv")
-          .then((res) => res.text())
-          .then((csv) => {
-            Papa.parse(csv, {
-              header: true,
-              skipEmptyLines: true,
-              complete: (results) => {
-                setRawData(results.data);
-                setDataState(processDataset(results.data));
-                setIsLoading(false);
-              },
-            });
-          })
-          .catch(() => setIsLoading(false));
+        // Clean start - no demo data
+        setIsLoading(false);
       }
     };
 
@@ -113,7 +100,7 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
         try {
           // In a real scenario, we'd clear old data or use a session ID
           // For simplicity, we'll just insert the new batch
-          const rowsToInsert = newData.map(row => ({
+          const rowsToInsert = newData.map((row: any) => ({
             payload: row,
             user_id: row.user_id || row.id || 'anonymous'
           }));

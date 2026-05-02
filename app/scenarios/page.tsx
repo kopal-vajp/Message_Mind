@@ -46,12 +46,37 @@ const scenarios = [
 ];
 
 export default function ScenarioComparison() {
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold text-[#1E3A8A] tracking-tight">Scenario Comparison</h1>
-        <p className="text-sm text-gray-500 mt-1">Evaluate and compare simulated campaign strategies.</p>
+  const { data, isLoading } = useData();
+
+  if (isLoading) {
+    return (
+      <div className="h-full flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#3B82F6]"></div>
       </div>
+    );
+  }
+
+  if (data.length === 0) {
+    return (
+      <div className="h-full flex flex-col items-center justify-center text-center p-12">
+        <div className="w-20 h-20 bg-blue-50 rounded-3xl flex items-center justify-center mb-6 text-blue-500 shadow-inner">
+          <GitCompare className="w-10 h-10" />
+        </div>
+        <h2 className="text-2xl font-black text-[#1E3A8A]">No Scenarios Active</h2>
+        <p className="text-gray-500 max-w-sm mt-3 font-medium">Upload your dataset to compare and evaluate different campaign strategy simulations.</p>
+        <button 
+          onClick={() => window.location.href = '/'}
+          className="mt-8 bg-[#3B82F6] text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-blue-500/20 hover:bg-[#2563EB] transition-all active:scale-95"
+        >
+          Go to Data Explorer
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-8 animate-in pb-12">
+      <h1 className="text-3xl font-black text-[#1E3A8A] tracking-tight">Scenarios</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {scenarios.map((scenario) => (
@@ -126,12 +151,12 @@ export default function ScenarioComparison() {
               </div>
               
               <button className={cn(
-                "w-full py-3.5 rounded-xl text-xs font-black uppercase tracking-widest flex items-center justify-center gap-3 transition-all active:scale-95",
+                "w-full py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all active:scale-95",
                 scenario.isBest 
                   ? "bg-[#3B82F6] hover:bg-[#2563EB] text-white shadow-xl shadow-blue-500/20" 
                   : "bg-white hover:bg-gray-50 text-[#1E3A8A] border border-gray-200 shadow-sm"
               )}>
-                Deploy Strategy <ArrowRight className="w-4 h-4" />
+                Deploy Strategy
               </button>
             </div>
           </div>

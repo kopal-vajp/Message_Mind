@@ -9,6 +9,32 @@ import { useData } from "@/lib/DataContext";
 export default function ComplianceDashboard() {
   const { data, isLoading } = useData();
 
+  if (isLoading) {
+    return (
+      <div className="h-full flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#3B82F6]"></div>
+      </div>
+    );
+  }
+
+  if (data.length === 0) {
+    return (
+      <div className="h-full flex flex-col items-center justify-center text-center p-12">
+        <div className="w-20 h-20 bg-blue-50 rounded-3xl flex items-center justify-center mb-6 text-blue-500 shadow-inner">
+          <ShieldAlert className="w-10 h-10" />
+        </div>
+        <h2 className="text-2xl font-black text-[#1E3A8A]">No Compliance Data</h2>
+        <p className="text-gray-500 max-w-sm mt-3 font-medium">Upload a dataset to monitor system-wide compliance and messaging policy adherence.</p>
+        <button 
+          onClick={() => window.location.href = '/'}
+          className="mt-8 bg-[#3B82F6] text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-blue-500/20 hover:bg-[#2563EB] transition-all active:scale-95"
+        >
+          Go to Data Explorer
+        </button>
+      </div>
+    );
+  }
+
   // Compute compliance metrics
   const totalUsers = data.length;
   const overMessagedUsers = data.filter(u => u.messages_sent > 40); // threshold > 40
@@ -24,11 +50,8 @@ export default function ComplianceDashboard() {
     : 100;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold text-[#1E3A8A] tracking-tight">Compliance & Risk</h1>
-        <p className="text-sm text-gray-500 mt-1">Monitor communication limits and regulatory adherence.</p>
-      </div>
+    <div className="space-y-8 animate-in pb-12">
+      <h1 className="text-3xl font-black text-[#1E3A8A] tracking-tight">Compliance</h1>
 
       {isLoading ? (
         <div className="flex items-center justify-center h-64">

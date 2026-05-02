@@ -37,16 +37,13 @@ export default function UserInsights() {
   }
 
   return (
-    <div className="h-full flex gap-6">
+    <div className="h-full flex gap-8 animate-in">
       {/* Main Table Area */}
       <div className={cn(
-        "flex-1 flex flex-col space-y-4 transition-all duration-300",
-        selectedUser ? "w-2/3 pr-6" : "w-full"
+        "flex-1 flex flex-col space-y-6 transition-all duration-300",
+        selectedUser ? "w-2/3" : "w-full"
       )}>
-        <div>
-          <h1 className="text-2xl font-extrabold text-[#1E3A8A] tracking-tight">User Insights</h1>
-          <p className="text-sm text-gray-500 mt-1">Deep dive into individual customer behavior and risk factors.</p>
-        </div>
+        <h1 className="text-3xl font-black text-[#1E3A8A] tracking-tight">Insights</h1>
 
         <div className="glass-panel flex-1 flex flex-col overflow-hidden">
           <div className="flex-1 overflow-auto">

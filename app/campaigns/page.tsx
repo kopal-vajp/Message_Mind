@@ -13,6 +13,32 @@ export default function CampaignAnalysis() {
   const [channel, setChannel] = useState("All");
   const [segment, setSegment] = useState("All");
 
+  if (isLoading) {
+    return (
+      <div className="h-full flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#3B82F6]"></div>
+      </div>
+    );
+  }
+
+  if (data.length === 0) {
+    return (
+      <div className="h-full flex flex-col items-center justify-center text-center p-12">
+        <div className="w-20 h-20 bg-blue-50 rounded-3xl flex items-center justify-center mb-6 text-blue-500 shadow-inner">
+          <MessageSquare className="w-10 h-10" />
+        </div>
+        <h2 className="text-2xl font-black text-[#1E3A8A]">No Campaign Data</h2>
+        <p className="text-gray-500 max-w-sm mt-3 font-medium">Upload a dataset to simulate campaign strategies and predict channel performance.</p>
+        <button 
+          onClick={() => window.location.href = '/'}
+          className="mt-8 bg-[#3B82F6] text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-blue-500/20 hover:bg-[#2563EB] transition-all active:scale-95"
+        >
+          Go to Data Explorer
+        </button>
+      </div>
+    );
+  }
+
   // Filter Data based on selections
   const filteredData = data.filter(u => {
     const matchChannel = channel === "All" || u.preferred_channel.toLowerCase() === channel.toLowerCase();
@@ -31,11 +57,8 @@ export default function CampaignAnalysis() {
   const conversionRate = clicks > 0 ? (purchases / clicks) * 100 : 0;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-extrabold text-[#1E3A8A] tracking-tight">Campaign Analysis</h1>
-        <p className="text-sm text-gray-500 mt-1">Simulate and evaluate campaign strategies across segments.</p>
-      </div>
+    <div className="space-y-8 animate-in pb-12">
+      <h1 className="text-3xl font-black text-[#1E3A8A] tracking-tight">Campaigns</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Configuration Panel */}
@@ -77,8 +100,7 @@ export default function CampaignAnalysis() {
           </div>
 
           <div className="pt-4">
-            <button className="w-full bg-[#3B82F6] hover:bg-[#2563EB] text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-md shadow-blue-500/10 active:scale-95">
-              <PlayCircle className="w-4 h-4" />
+            <button className="w-full bg-[#3B82F6] hover:bg-[#2563EB] text-white text-xs font-black uppercase tracking-widest py-4 px-4 rounded-2xl transition-all shadow-lg shadow-blue-500/20 active:scale-95">
               Run Simulation
             </button>
           </div>

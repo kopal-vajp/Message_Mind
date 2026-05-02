@@ -4,182 +4,52 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%; /* #F8FAFC */
-    --foreground: 222 47% 11%; /* #0F172A */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 224 64% 33%; /* #1E3A8A */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 217 91% 60%; /* #3B82F6 */
-    --accent-foreground: 0 0% 100%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --primary: 224 64% 33%;
+    --accent: 217 91% 60%;
     --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 224 64% 33%;
-    --radius: 0.75rem;
+    --radius: 1.25rem;
   }
-}
 
-@layer base {
-  * {
-    border-color: hsl(var(--border));
-  }
   body {
-    @apply bg-[#F8FAFC] text-slate-700 antialiased;
-    background-image: none;
+    @apply bg-[#F8FAFC] text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900;
   }
 
-  /* Smooth scrolling */
   html {
-    scroll-behavior: smooth;
+    @apply scroll-smooth;
   }
 }
 
-/* Redefine Glass Panel to Card style */
-.glass-panel {
-  @apply bg-white border border-slate-200 rounded-xl shadow-md;
-}
-
-/* Enhanced glass panel with softer appearance */
-.glass-panel-soft {
-  @apply bg-white border border-slate-100 rounded-2xl shadow-lg;
-}
-
-/* Custom scrollbar for webkit browsers */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-blue-300 rounded-full transition-colors duration-200;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-blue-400;
-}
-
-/* Smooth transitions */
 @layer utilities {
-  .transition-smooth {
-    @apply transition-all duration-200 ease-out;
+  .glass-panel {
+    @apply bg-white border border-gray-100 shadow-sm rounded-[2rem] transition-all duration-500;
+  }
+  
+  .glass-panel:hover {
+    @apply shadow-xl shadow-blue-500/5 border-blue-100 -translate-y-1;
   }
 
-  /* Table hover states */
-  .table-row-hover {
-    @apply hover:bg-slate-800/40 transition-colors duration-150;
-  }
-
-  /* Button focus states */
-  .btn-focus {
-    @apply focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-slate-900;
-  }
-
-  /* Text truncate with ellipsis */
-  .truncate-2 {
-    @apply line-clamp-2;
-  }
-
-  /* Smooth gradient text */
-  .gradient-text {
-    @apply bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent;
-  }
-
-  /* Data badge animations */
-  @keyframes pulse-soft {
-    0%, 100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.8;
-    }
-  }
-
-  .pulse-soft {
-    animation: pulse-soft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-
-  /* Loading skeleton */
-  @keyframes skeleton {
-    0% {
-      background-position: -1000px 0;
-    }
-    100% {
-      background-position: 1000px 0;
-    }
-  }
-
-  .skeleton {
-    background-image: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0) 0,
-      rgba(255, 255, 255, 0.1) 20%,
-      rgba(255, 255, 255, 0.2) 40%,
-      rgba(255, 255, 255, 0) 100%
-    );
-    background-size: 1000px 100%;
-    animation: skeleton 2s infinite;
-  }
-
-  /* Fade in animation */
-  @keyframes fadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .fade-in {
-    animation: fadeIn 300ms ease-out forwards;
-  }
-
-  /* Slide in from right */
-  @keyframes slideInRight {
-    from {
-      opacity: 0;
-      transform: translateX(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
-
-  .slide-in-right {
-    animation: slideInRight 300ms ease-out forwards;
+  .animate-in {
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 }
 
-/* Form input styling */
-@layer components {
-  .input-modern {
-    @apply w-full bg-white border border-blue-200 rounded-lg px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 transition-all duration-200;
-  }
-
-  .button-modern {
-    @apply px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 active:scale-95;
-  }
-
-  .button-primary {
-    @apply button-modern bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-600/20;
-  }
-
-  .button-secondary {
-    @apply button-modern bg-blue-50 border border-blue-200 text-slate-800 hover:bg-blue-100;
-  }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
+
+/* Minimalist Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 20px;
+}
+::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+
+/* Remove default focus rings */
+*:focus { outline: none !important; }

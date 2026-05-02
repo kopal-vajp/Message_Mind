@@ -87,18 +87,15 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="space-y-6 pb-10">
-      <div>
-        <h1 className="text-2xl font-extrabold text-[#1E3A8A] tracking-tight">Customer Intelligence</h1>
-        <p className="text-sm text-gray-500 mt-1">High-level insights and dataset performance metrics.</p>
-      </div>
+    <div className="space-y-8 pb-10 animate-in">
+      <h1 className="text-3xl font-black text-[#1E3A8A] tracking-tight">Intelligence</h1>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <MetricCard title="Total Users" value={totalUsers} icon={<Users className="w-5 h-5" />} color="text-blue-600" bg="bg-blue-50" />
-        <MetricCard title="Avg Engagement" value={`${avgEngagement}`} icon={<Activity className="w-5 h-5" />} color="text-emerald-600" bg="bg-emerald-50" />
-        <MetricCard title="Conversion Rate" value={`${conversionRate}%`} icon={<TrendingUp className="w-5 h-5" />} color="text-indigo-600" bg="bg-indigo-50" />
-        <MetricCard title="Churn Risk" value={`${churnRiskPct}%`} icon={<AlertTriangle className="w-5 h-5" />} color="text-rose-600" bg="bg-rose-50" />
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <MetricCard title="Users" value={totalUsers} color="text-blue-600" bg="bg-blue-50" />
+        <MetricCard title="Engagement" value={`${avgEngagement}%`} color="text-emerald-600" bg="bg-emerald-50" />
+        <MetricCard title="Conversion" value={`${conversionRate}%`} color="text-indigo-600" bg="bg-indigo-50" />
+        <MetricCard title="Churn" value={`${churnRiskPct}%`} color="text-rose-600" bg="bg-rose-50" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -169,16 +166,11 @@ export default function Dashboard() {
   );
 }
 
-function MetricCard({ title, value, icon, color, bg }: { title: string, value: string | number, icon: any, color: string, bg: string }) {
+function MetricCard({ title, value, color, bg }: { title: string, value: string | number, color: string, bg: string }) {
   return (
-    <div className="glass-panel p-5 flex items-center gap-4 hover:border-blue-200 transition-colors">
-      <div className={cn("p-3 rounded-xl shadow-sm", bg, color)}>
-        {icon}
-      </div>
-      <div>
-        <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">{title}</p>
-        <h3 className="text-2xl font-black text-[#1E3A8A] mt-0.5">{value}</h3>
-      </div>
+    <div className="glass-panel p-6 hover:border-blue-100 transition-all group">
+      <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">{title}</p>
+      <h3 className={cn("text-3xl font-black transition-colors", color)}>{value}</h3>
     </div>
   );
 }
